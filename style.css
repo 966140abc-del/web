@@ -1,0 +1,649 @@
+/* ===== 基礎設定 & 色彩變數 ===== */
+:root {
+    --primary-color: #E65100;    /* 橘紅色主調 */
+    --secondary-color: #FFB300;  /* 金黃色副調 */
+    --accent-color: #D84315;     /* 深橘色按鈕懸停 */
+    --dark-bg: #212121;          /* 深色文字 */
+    --light-bg: #FFF8E1;         /* 暖白柔和背景 */
+    --white: #FFFFFF;
+    --text-color: #424242;
+    --border-radius: 12px;
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: #FAFAFA;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ===== 導覽列 Navbar ===== */
+.navbar {
+    background-color: var(--white);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 70px;
+}
+
+.logo {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.logo span {
+    font-size: 0.85rem;
+    color: var(--text-color);
+    display: block;
+}
+
+.nav-links a {
+    margin: 0 15px;
+    text-decoration: none;
+    color: var(--dark-bg);
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.nav-links a:hover {
+    color: var(--primary-color);
+}
+
+/* ===== 按鈕樣式 ===== */
+.btn {
+    display: inline-block;
+    padding: 10px 24px;
+    border-radius: var(--border-radius);
+    text-decoration: none;
+    font-weight: bold;
+    transition: var(--transition);
+    cursor: pointer;
+    border: none;
+    text-align: center;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-color);
+}
+
+.btn-outline {
+    background-color: transparent;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+}
+
+.btn-outline:hover {
+    background-color: var(--primary-color);
+    color: var(--white);
+}
+
+.full-width {
+    width: 100%;
+    margin-top: 15px;
+}
+
+/* ===== Hero 首頁區塊 ===== */
+.hero {
+    background: linear-gradient(135deg, var(--light-bg) 0%, #FFE082 100%);
+    padding: 60px 0;
+}
+
+.hero-container {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.hero-image-wrap {
+    flex: 1;
+}
+
+.hero-img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--border-radius);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    object-fit: cover;
+}
+
+.badge {
+    background-color: var(--secondary-color);
+    color: var(--dark-bg);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: 2.2rem;
+    color: var(--dark-bg);
+    margin: 20px 0 10px 0;
+}
+
+.hero p {
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+}
+
+.hero-cta .btn {
+    margin: 5px 10px 5px 0;
+}
+
+/* ===== 通用區塊 ===== */
+.section {
+    padding: 70px 0;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2rem;
+    color: var(--dark-bg);
+    margin-bottom: 10px;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: #616161;
+    margin-bottom: 40px;
+}
+
+/* ===== 品牌初衷 ===== */
+.about-section {
+    background-color: var(--white);
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.about-card {
+    background-color: var(--light-bg);
+    padding: 25px;
+    border-radius: var(--border-radius);
+    border-left: 4px solid var(--primary-color);
+}
+
+.about-card h3 {
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+/* ===== 美味菜單 (包含圖片與數量選擇) ===== */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+}
+
+.menu-card {
+    background-color: var(--white);
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.menu-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.menu-img-box {
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
+}
+
+.menu-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.menu-card:hover .menu-img-box img {
+    transform: scale(1.05);
+}
+
+.menu-info {
+    padding: 20px;
+}
+
+.menu-info h3 {
+    font-size: 1.25rem;
+    color: var(--dark-bg);
+}
+
+.menu-info .desc {
+    font-size: 0.9rem;
+    color: #757575;
+    margin: 6px 0 12px 0;
+}
+
+.menu-info .price {
+    font-size: 1.35rem;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.quantity-control {
+    padding: 0 20px 20px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.btn-qty {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--primary-color);
+    background-color: var(--white);
+    color: var(--primary-color);
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-qty:hover {
+    background-color: var(--primary-color);
+    color: var(--white);
+}
+
+.item-qty {
+    font-weight: bold;
+    font-size: 1.1rem;
+    min-width: 20px;
+    text-align: center;
+}
+
+/* ===== 門市空間 ===== */
+.space-section {
+    background-color: var(--white);
+}
+
+.space-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.space-img-box {
+    width: 100%;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+.space-img {
+    width: 100%;
+    max-height: 380px;
+    object-fit: cover;
+    display: block;
+}
+
+.space-features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.feature-item {
+    padding: 20px;
+    border: 1px solid #E0E0E0;
+    border-radius: var(--border-radius);
+}
+
+.feature-item h4 {
+    color: var(--primary-color);
+    font-size: 1.15rem;
+    margin-bottom: 8px;
+}
+
+/* ===== 常見問題 FAQ ===== */
+.faq-accordion { max-width: 750px; margin: 30px auto 0 auto; }
+.faq-item { margin-bottom: 12px; border: 1px solid #E0E0E0; border-radius: var(--border-radius); overflow: hidden; }
+.faq-question {
+    width: 100%;
+    padding: 16px 20px;
+    background: var(--white);
+    border: none;
+    text-align: left;
+    font-size: 1.05rem;
+    font-weight: bold;
+    color: var(--dark-bg);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+    background: var(--light-bg);
+}
+.faq-item.active .faq-answer {
+    max-height: 150px;
+    padding: 15px 20px;
+}
+
+/* ===== 店家資訊 & 地圖 ===== */
+.info-section {
+    background-color: var(--light-bg);
+}
+
+.info-details {
+    max-width: 700px;
+    margin: 0 auto;
+    background-color: var(--white);
+    padding: 35px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+}
+
+.info-details h2 {
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.info-details ul {
+    list-style: none;
+    margin-bottom: 20px;
+}
+
+.info-details li {
+    padding: 10px 0;
+    border-bottom: 1px solid #F5F5F5;
+}
+
+.map-container {
+    width: 100%;
+    margin: 20px 0 15px 0;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.map-container iframe {
+    display: block;
+    width: 100%;
+}
+
+/* ===== 懸浮點餐結帳列 ===== */
+.cart-bar {
+    position: fixed;
+    bottom: -80px;
+    left: 0;
+    width: 100%;
+    background-color: var(--dark-bg);
+    color: var(--white);
+    padding: 15px 0;
+    box-shadow: 0 -4px 15px rgba(0,0,0,0.2);
+    transition: bottom 0.4s ease;
+    z-index: 90;
+}
+
+.cart-bar.active {
+    bottom: 0;
+}
+
+.cart-bar-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cart-summary strong {
+    color: var(--secondary-color);
+    font-size: 1.3rem;
+}
+
+/* ===== Modal 彈出視窗 ===== */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 200;
+}
+
+.modal-overlay.active { display: flex; }
+
+.modal-content {
+    background: var(--white);
+    padding: 30px;
+    border-radius: var(--border-radius);
+    max-width: 480px;
+    width: 90%;
+    position: relative;
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px; right: 20px;
+    font-size: 1.8rem;
+    border: none; background: none;
+    cursor: pointer;
+}
+
+.modal-order-list {
+    margin: 20px 0;
+    border-top: 1px solid #E0E0E0;
+    padding-top: 10px;
+}
+
+.modal-order-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px dashed #E0E0E0;
+}
+
+.modal-total {
+    font-size: 1.2rem;
+    text-align: right;
+    margin-bottom: 20px;
+}
+
+.modal-total strong { color: var(--primary-color); font-size: 1.5rem; }
+
+.modal-actions { display: flex; gap: 10px; }
+
+.modal-actions .btn { flex: 1; }
+
+/* ===== 返回頁首按鈕 ===== */
+.back-to-top {
+    position: fixed;
+    bottom: 20px; right: 20px;
+    width: 45px; height: 45px;
+    border-radius: 50%;
+    background-color: var(--primary-color);
+    color: var(--white);
+    border: none;
+    font-size: 1.4rem;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+    z-index: 80;
+}
+
+.back-to-top.active { opacity: 1; visibility: visible; }
+
+.nav-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 5px;
+    padding: 5px;
+}
+
+.nav-toggle span {
+    width: 25px;
+    height: 3px;
+    background-color: var(--primary-color);
+    border-radius: 2px;
+    transition: var(--transition);
+}
+
+/* ===== 頁尾 ===== */
+.footer {
+    background-color: var(--dark-bg);
+    color: var(--white);
+    text-align: center;
+    padding: 25px 0;
+    font-size: 0.9rem;
+}
+
+/* ==========================================
+   📱 RWD 手機端 (Mobile - Max Width: 768px) 優化樣式
+   ========================================== */
+@media (max-width: 768px) {
+    body {
+        padding-bottom: 80px;
+    }
+
+    .container {
+        padding: 0 16px;
+    }
+
+    .nav-toggle { display: flex; }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px; left: 0; width: 100%;
+        background-color: var(--white);
+        flex-direction: column;
+        padding: 20px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .nav-links.active { display: flex; }
+    .nav-links a { margin: 10px 0; }
+
+    /* 觸控按鈕尺寸優化 */
+    .btn, 
+    .btn-qty, 
+    .faq-question {
+        min-height: 48px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .hero {
+        padding: 40px 0;
+    }
+
+    .hero-container {
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .hero h1 {
+        font-size: 1.65rem;
+        line-height: 1.35;
+    }
+
+    .hero p {
+        font-size: 0.95rem;
+    }
+
+    .hero-cta .btn {
+        display: block;
+        width: 100%;
+        margin: 10px 0;
+    }
+
+    .menu-grid, 
+    .about-grid, 
+    .space-features {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .btn-qty {
+        width: 40px;
+        height: 40px;
+        font-size: 1.3rem;
+    }
+
+    .cart-bar-content {
+        flex-direction: row;
+        gap: 10px;
+    }
+
+    .cart-summary {
+        font-size: 0.9rem;
+    }
+
+    .cart-summary strong {
+        font-size: 1.15rem;
+    }
+
+    .modal-content {
+        width: 92%;
+        padding: 20px;
+    }
+
+    .modal-actions {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .modal-actions .btn {
+        width: 100%;
+    }
+
+    .map-container iframe {
+        height: 260px;
+    }
+}
